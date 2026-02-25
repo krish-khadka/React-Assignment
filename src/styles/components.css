@@ -1,0 +1,162 @@
+/* --- Modern CSS Variables & Setup --- */
+:root {
+  --color-primary: #2563eb;
+  --color-secondary: #475569;
+  --color-danger: #dc2626;
+  --color-success: #16a34a;
+  --color-warning: #ca8a04;
+  --color-white: #ffffff;
+  --color-text-dark: #1e293b;
+  --color-text-light: #64748b;
+  --color-gray: #e2e8f0;
+  --color-light-gray: #f1f5f9;
+  
+  --spacing-xs: 0.25rem;
+  --spacing-sm: 0.5rem;
+  --spacing-md: 1rem;
+  --spacing-lg: 1.5rem;
+  --spacing-xl: 2rem;
+  
+  --radius-sm: 0.375rem;
+  --radius-md: 0.75rem;
+  --radius-full: 9999px;
+  
+  --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+  --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+  
+  /* Advanced Fluid Transition */
+  --transition-smooth: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* --- Container Queries Setup --- */
+.students-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: var(--spacing-lg);
+  /* This allows children to respond to THIS element's width */
+  container-type: inline-size;
+  container-name: card-container;
+}
+
+/* --- Advanced Student Card --- */
+.student-card {
+  background-color: rgb(37, 13, 63);
+  border-radius: var(--radius-md);
+  padding: var(--spacing-lg);
+  box-shadow: var(--shadow-md);
+  transition: var(--transition-smooth);
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--color-gray);
+  position: relative;
+  overflow: hidden;
+}
+
+/* 1. Using :has() for Conditional Styling */
+/* If the card contains a 'danger' or 'absent' badge, tint the whole card */
+.student-card:has(.badge--absent) {
+  border-color: color-mix(in srgb, var(--color-danger), transparent 70%);
+  background-color: color-mix(in srgb, var(--color-danger), rgb(65, 48, 132) 97%);
+}
+
+.student-card:has(.badge--top-performer) {
+  border-color: var(--color-warning);
+  background-image: linear-gradient(135deg, rgb(124, 81, 199) 0%, rgb(148, 125, 34) 100%);
+}
+
+.student-card:hover {
+  transform: translateY(-8px) scale(1.02);
+  box-shadow: var(--shadow-lg);
+}
+
+/* 2. Using Container Queries for Internal Layout */
+@container card-container (max-width: 350px) {
+  .student-card__header {
+    flex-direction: column;
+    gap: var(--spacing-xs);
+  }
+  
+  .student-card__actions {
+    flex-direction: column;
+  }
+}
+
+/* --- Buttons with color-mix() --- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--spacing-sm) var(--spacing-md);
+  border-radius: var(--radius-sm);
+  font-weight: 600;
+  border: none;
+  cursor: pointer;
+  transition: var(--transition-smooth);
+  gap: 8px;
+}
+
+.btn--primary {
+  background-color: rgb(47, 57, 77);
+  color: rgb(97, 114, 190);
+}
+
+.btn--primary:hover {
+  /* Automatically darken the color by 15% without a new variable */
+  background-color: color-mix(in srgb, var(--color-primary), black 15%);
+  box-shadow: 0 4px 12px color-mix(in srgb, var(--color-primary), transparent 60%);
+}
+
+.btn:active {
+  transform: scale(0.95);
+}
+
+/* --- Advanced Badge Styling --- */
+.badge {
+  padding: 4px 10px;
+  border-radius: var(--radius-full);
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  font-weight: 700;
+}
+
+.badge--present {
+  background-color: color-mix(in srgb, var(--color-success), transparent 85%);
+  color: var(--color-success);
+}
+
+/* --- Student Card Content --- */
+.student-card__name {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--color-text-dark);
+  margin: 0;
+}
+
+.student-card__field {
+  display: flex;
+  justify-content: space-between;
+  padding: var(--spacing-sm) 0;
+  border-bottom: 1px solid color-mix(in srgb, var(--color-gray), transparent 50%);
+}
+
+.student-card__label {
+  color: var(--color-text-light);
+  font-size: 0.8rem;
+}
+
+/* --- Inputs with Glassmorphism Focus --- */
+.input-field {
+  width: 100%;
+  padding: var(--spacing-sm) var(--spacing-md);
+  border: 1px solid var(--color-gray);
+  border-radius: var(--radius-sm);
+  transition: all 0.3s ease;
+}
+
+.input-field:focus {
+  outline: none;
+  border-color: var(--color-primary);
+  /* Creating a "Halo" effect using color-mix */
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--color-primary), transparent 80%);
+}
